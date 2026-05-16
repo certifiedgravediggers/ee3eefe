@@ -1,0 +1,31 @@
+{
+  "name": "encrypted-chat-app",
+  "version": "1.0.0",
+  "description": "Production-ready Discord-like chat application with E2EE and voice calling",
+  "private": true,
+  "workspaces": [
+    "client",
+    "server"
+  ],
+  "scripts": {
+    "install:all": "npm install && npm install --prefix client && npm install --prefix server",
+    "dev": "concurrently \"npm run dev:server\" \"npm run dev:client\"",
+    "dev:server": "npm run dev --prefix server",
+    "dev:client": "npm run dev --prefix client",
+    "build": "npm run build --prefix client",
+    "start": "npm start --prefix server",
+    "postinstall": "npm install --prefix client && npm install --prefix server"
+  },
+  "keywords": [
+    "chat",
+    "e2ee",
+    "webrtc",
+    "discord",
+    "encryption"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
